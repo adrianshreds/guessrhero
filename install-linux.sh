@@ -31,16 +31,22 @@ case "$BROWSER" in
     ;;
   firefox)
     cat <<EOF
-Firefox: temporary add-on install (resets on restart)
-  1. Open firefox and go to: about:debugging#/runtime/this-firefox
-  2. Click "Load Temporary Add-on…"
-  3. Pick: $EXT/manifest.json
+Firefox NOTE: stable Firefox silently rejects unsigned .xpi files.
 
-Permanent install (Firefox Developer Edition / Nightly / ESR only,
-unsigned extensions require signing otherwise):
-  - Set xpinstall.signatures.required=false in about:config, then install
-    $HERE/guessrhero-*.xpi via about:addons → Install Add-on From File.
+A) Temporary install (any Firefox, resets on restart):
+     about:debugging#/runtime/this-firefox
+     → "Load Temporary Add-on…" → pick: $EXT/manifest.json
+
+B) Permanent install on stable Firefox:
+     about:config → set xpinstall.signatures.required = false
+     about:addons → ⚙ → "Install Add-on From File…" → pick the .xpi
+
+C) Firefox Dev Edition / Nightly: install the .xpi directly from
+   about:addons (no flag needed).
 EOF
+    if command -v firefox >/dev/null 2>&1 && [[ -n "${2:-}" ]]; then
+      firefox "about:debugging#/runtime/this-firefox" &
+    fi
     ;;
   *)
     echo "No supported browser found. Load it manually:"

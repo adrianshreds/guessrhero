@@ -39,12 +39,23 @@ chrome://extensions  →  enable "Developer mode"  →  "Load unpacked"
 → select the unzipped folder
 ```
 
-**Firefox** (temporary, survives restarts only in Dev Edition/Nightly with
-`xpinstall.signatures.required=false`)
+**Firefox** — note: Firefox *stable* silently rejects unsigned `.xpi` files.
+Pick ONE of these:
+
+*Temporary (any Firefox, gone after restart):*
 ```
 about:debugging#/runtime/this-firefox  →  "Load Temporary Add-on…"
-→ select extension/manifest.json
+→ select extension/manifest.json  (or the .xpi itself)
 ```
+
+*Permanent on stable Firefox:*
+```
+about:config  →  xpinstall.signatures.required = false
+about:addons  →  ⚙  →  "Install Add-on From File…"  →  guessrhero-*.xpi
+```
+
+*Firefox Developer Edition / Nightly:* install the `.xpi` directly from
+`about:addons` → ⚙ → Install Add-on From File (no config flag needed).
 
 ### From source
 ```bash
