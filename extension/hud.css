@@ -1,0 +1,106 @@
+#gh-hud {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2147483647;
+  width: 240px;
+  background: rgba(17, 17, 24, 0.92);
+  color: #f4f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  user-select: none;
+}
+#gh-hud .gh-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: grab;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+#gh-hud .gh-title {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+#gh-hud .gh-grip {
+  margin-left: auto;
+  opacity: 0.4;
+}
+#gh-hud .gh-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6b7280;
+}
+#gh-hud.gh-locked .gh-dot {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+#gh-hud .gh-body {
+  padding: 10px 12px 12px;
+}
+#gh-hud .gh-coords {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+#gh-hud .gh-status {
+  opacity: 0.75;
+  margin-bottom: 10px;
+}
+#gh-hud .gh-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#gh-hud .gh-btn {
+  flex: 1;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#gh-hud .gh-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+#gh-pin {
+  position: fixed;
+  z-index: 2147483646;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  display: none;
+}
+#gh-pin .gh-pin-dot {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #db2777;
+  border: 2px solid #fff;
+  box-shadow: 0 0 10px rgba(219, 39, 119, 0.9);
+}
+#gh-pin .gh-pin-label {
+  position: absolute;
+  left: 12px;
+  top: -10px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(17, 17, 24, 0.9);
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  white-space: nowrap;
+}

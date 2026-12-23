@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate manifest
+        run: python3 -c "import json; json.load(open('extension/manifest.json'))"
+
+      - name: Build Chrome/Chromium zip
+        run: |
+          cd extension
+          zip -r "../guessrhero-${GITHUB_REF_NAME}-chrome.zip" . -x 'browser_specific*'
+
+      - name: Build Firefox zip (xpi)
+        run: |
+          cd extension
+          zip -r "../guessrhero-${GITHUB_REF_NAME}-firefox.xpi" .
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            guessrhero-${{ github.ref_name }}-chrome.zip
+            guessrhero-${{ github.ref_name }}-firefox.xpi
+          generate_release_notes: true
